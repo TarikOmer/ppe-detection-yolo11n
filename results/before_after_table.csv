@@ -1,0 +1,11 @@
+image,pretrained_detections,pretrained_classes,finetuned_detections,finetuned_classes
+source-04c535fcc25148fcc46c3e4d36902d57.jpg,2,"boat, person",8,"Person, forklift, vest"
+source-04d90135ba9a6511d789035fa9021f31.jpg,3,person,17,"Person, boots, gloves, helmet, vest"
+source-1c8626623e2e2e48edca6fc399cd4823.jpg,3,person,9,"Person, helmet, vest"
+source-1ccf1ec01aff106ca8920b11e65e6189.jpg,0,,6,"Person, helmet, vest"
+source-1cf7cb3866d943a954bc8e591591e519.jpg,7,person,23,"Person, boots, helmet, vest"
+source-21b5c4f737564d611ad72bf77e9ff8fc.jpg,8,"car, carrot, person, truck",19,"Person, boots, gloves, helmet, vest"
+source-2283d3de044c1b9b02e696662e2f8c60.jpg,4,"boat, person",16,"Person, boots, forklift, helmet, vest"
+source-25db67b861c61f9fa02beb09351412dd.jpg,10,person,30,"Person, boots, gloves, helmet, no_gloves, vest"
+source-28a15e2e2f0104870fb4af6a72f66494.jpg,4,"person, suitcase",10,"Person, forklift, helmet, vest"
+source-2a25de377f5cf19de1c739d785e6e86f.jpg,7,person,25,"Person, boots, helmet, vest"
