@@ -1,6 +1,6 @@
 # Construction PPE Detection – Fine-tuned YOLO11n + Streamlit
 
-Lab Assignment 2 · **Tariq Ziad Omair** (UID 56922) · Vizja University, Warsaw
+Lab Assignment 2 · **Tarik Omer** (UID 56922) · Vizja University, Warsaw
 
 An object detection web app that finds personal protective equipment (PPE) on construction sites. It detects helmets, vests, gloves, boots and goggles, and also people *missing* each of them. The model is a COCO-pretrained YOLO11n fine-tuned on the Ultralytics Construction-PPE dataset.
 

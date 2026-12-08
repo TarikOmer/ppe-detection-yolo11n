@@ -1,6 +1,6 @@
 """
 PPE Object Detection – Streamlit app
-Lab Assignment 2 · Tariq Ziad Omair (UID 56922)
+Lab Assignment 2 · Tarik Omer (UID 56922)
 
 Loads the fine-tuned YOLO11n weights (best.pt) trained on the Ultralytics
 Construction-PPE dataset and detects PPE items in uploaded images.
