@@ -21,16 +21,16 @@ st.set_page_config(page_title="PPE Detector · YOLO11n", page_icon="🦺", layou
 # Where the fine-tuned weights come from:
 #   1) local file models/best.pt (or best.pt) if present, else
 #   2) Hugging Face Hub model repo given by the MODEL_REPO env variable.
-LOCAL_CANDIDATES = [Path("models/best.pt"), Path("best.pt")]
+LOCAL_CANDIDATES = [Path("models/best_v2.pt"), Path("models/best.pt"), Path("best.pt")]
 MODEL_REPO = os.getenv("MODEL_REPO", "")          # e.g. "username/yolo11n-construction-ppe"
 MODEL_FILE = os.getenv("MODEL_FILE", "best.pt")
 
 
 def assemble_split_weights() -> None:
-    """best.pt is stored as models/best.pt.part0, part1, … (GitHub web-upload size limit).
-    Join the parts back into models/best.pt on first start."""
-    target = Path("models/best.pt")
-    parts = sorted(Path("models").glob("best.pt.part*"))
+    """The weights are stored as models/best_v2.pt.part0, part1, … (GitHub web-upload size limit).
+    Join the parts back into models/best_v2.pt on first start."""
+    target = Path("models/best_v2.pt")
+    parts = sorted(Path("models").glob("best_v2.pt.part*"))
     if not target.exists() and parts:
         with open(target, "wb") as out:
             for p in parts:
@@ -52,6 +52,34 @@ def load_model() -> YOLO:
 
 
 model = load_model()
+
+# Opposite classes cannot both be true for the same spot (e.g. "vest" and "no_vest").
+CONFLICT_PAIRS = [("helmet", "no_helmet"), ("vest", "no_vest"), ("gloves", "no_gloves"),
+                  ("boots", "no_boots"), ("goggles", "no_goggle")]
+
+
+def _iou(a, b):
+    x1, y1, x2, y2 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
+def resolve_ppe_conflicts(result, names, overlap=0.3):
+    """When a PPE item and its 'missing' class overlap (IoU > overlap), keep only the more confident box."""
+    if len(result.boxes) < 2:
+        return result
+    cls = [names[int(c)] for c in result.boxes.cls]
+    conf = result.boxes.conf.tolist()
+    xyxy = result.boxes.xyxy.tolist()
+    drop = set()
+    for a, b in CONFLICT_PAIRS:
+        for i, ci in enumerate(cls):
+            for j, cj in enumerate(cls):
+                if ci == a and cj == b and _iou(xyxy[i], xyxy[j]) > overlap:
+                    drop.add(j if conf[i] >= conf[j] else i)
+    keep = [k for k in range(len(cls)) if k not in drop]
+    return result[keep] if drop else result
 
 # ---------------- Sidebar ----------------
 st.sidebar.header("⚙️ Settings")
@@ -76,6 +104,7 @@ image = Image.open(uploaded).convert("RGB")
 
 t0 = time.perf_counter()
 result = model.predict(image, conf=conf, iou=iou, verbose=False)[0]  # PIL input = RGB; plot() returns BGR
+result = resolve_ppe_conflicts(result, model.names)
 elapsed_ms = (time.perf_counter() - t0) * 1000
 
 annotated = Image.fromarray(result.plot()[:, :, ::-1])  # BGR -> RGB
