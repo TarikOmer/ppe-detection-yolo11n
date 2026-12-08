@@ -6,7 +6,8 @@ An object detection web app that finds personal protective equipment (PPE) on co
 
 | | |
 |---|---|
-| **Live app** | {{SPACE_URL}} |
+| **Live app** | https://ppe-detection-yolo11n.streamlit.app |
+| **Colab notebook** | https://colab.research.google.com/github/TarikOmer/ppe-detection-yolo11n/blob/main/YOLO_PPE_Lab2.ipynb |
 | **GitHub** | https://github.com/TarikOmer/ppe-detection-yolo11n |
 | **Fine-tuned weights** | `models/best.pt.part0` + `part1` (5.5 MB, split for GitHub web upload; the app joins them into `best.pt` on start) |
 | **Pretrained model** | `yolo11n.pt` – [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11/) ([GitHub](https://github.com/ultralytics/ultralytics)) |

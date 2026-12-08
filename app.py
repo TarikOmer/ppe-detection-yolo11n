@@ -75,7 +75,7 @@ if uploaded is None:
 image = Image.open(uploaded).convert("RGB")
 
 t0 = time.perf_counter()
-result = model.predict(np.array(image), conf=conf, iou=iou, verbose=False)[0]
+result = model.predict(image, conf=conf, iou=iou, verbose=False)[0]  # PIL input = RGB; plot() returns BGR
 elapsed_ms = (time.perf_counter() - t0) * 1000
 
 annotated = Image.fromarray(result.plot()[:, :, ::-1])  # BGR -> RGB
