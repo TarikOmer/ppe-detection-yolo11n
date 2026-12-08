@@ -26,8 +26,20 @@ MODEL_REPO = os.getenv("MODEL_REPO", "")          # e.g. "username/yolo11n-const
 MODEL_FILE = os.getenv("MODEL_FILE", "best.pt")
 
 
+def assemble_split_weights() -> None:
+    """best.pt is stored as models/best.pt.part0, part1, … (GitHub web-upload size limit).
+    Join the parts back into models/best.pt on first start."""
+    target = Path("models/best.pt")
+    parts = sorted(Path("models").glob("best.pt.part*"))
+    if not target.exists() and parts:
+        with open(target, "wb") as out:
+            for p in parts:
+                out.write(p.read_bytes())
+
+
 @st.cache_resource(show_spinner="Loading fine-tuned YOLO11n model…")
 def load_model() -> YOLO:
+    assemble_split_weights()
     for p in LOCAL_CANDIDATES:
         if p.exists():
             return YOLO(str(p))
